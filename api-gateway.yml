@@ -1,0 +1,81 @@
+# API Gateway specific configuration
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      # Global CORS configuration
+      globalcors:
+        cors-configurations:
+          "[/**]":
+            allowed-origins: "*"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowed-headers: "*"
+            allow-credentials: true
+
+      # Route definitions
+      routes:
+        # User Service - Authentication routes (PUBLIC)
+        - id: user-service-auth
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - RewritePath=/api/auth/(?<segment>.*), /api/auth/${segment}
+
+        # Project Service - Project routes (PROTECTED)
+        - id: project-service-projects
+          uri: lb://PROJECT-SERVICE
+          predicates:
+            - Path=/api/projects/**
+          filters:
+            - RewritePath=/api/projects/(?<segment>.*), /api/projects/${segment}
+
+        # Project Service - Task routes (PROTECTED)
+        - id: project-service-tasks
+          uri: lb://PROJECT-SERVICE
+          predicates:
+            - Path=/api/tasks/**
+          filters:
+            - RewritePath=/api/tasks/(?<segment>.*), /api/tasks/${segment}
+
+      # Default filters applied to all routes
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+
+      # Discovery locator (automatically create routes from Eureka services)
+      discovery:
+        locator:
+          enabled: false # Set to true for automatic route creation
+          lower-case-service-id: true
+
+# Eureka Instance Configuration (Gateway specific)
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+# Logging
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.taskmanager.gateway: DEBUG
+    reactor.netty: INFO
+    com.netflix.discovery: INFO
+
+# Service Info
+info:
+  app:
+    name: API Gateway
+    description: Single entry point for all microservices
+    version: 1.0.0

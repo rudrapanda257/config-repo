@@ -1,0 +1,36 @@
+# User Service specific configuration
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+
+  # Database Configuration for User Service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/projectmanager_dev
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+# Eureka Instance Configuration (User Service specific)
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+# Service-specific logging
+logging:
+  level:
+    com.taskmanager.user: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    com.netflix.discovery: INFO
+
+# Service Info (appears in Actuator /info endpoint)
+info:
+  app:
+    name: User Service
+    description: Handles user authentication and authorization
+    version: 1.0.0

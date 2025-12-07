@@ -1,0 +1,40 @@
+# Project Service specific configuration
+
+server:
+  port: 8082
+
+spring:
+  application:
+    name: project-service
+
+  # Database Configuration for Project Service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/projectmanager_dev
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+    # HikariCP Pool Name (specific to project service)
+    hikari:
+      pool-name: ProjectServiceHikariPool
+
+# Eureka Instance Configuration (Project Service specific)
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+# Service-specific logging
+logging:
+  level:
+    com.taskmanager.project: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    com.netflix.discovery: INFO
+    org.springframework.data.jpa: DEBUG
+
+# Service Info (appears in Actuator /info endpoint)
+info:
+  app:
+    name: Project Service
+    description: Handles projects, tasks, comments, and attachments
+    version: 1.0.0
