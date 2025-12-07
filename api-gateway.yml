@@ -1,7 +1,7 @@
 # API Gateway specific configuration
 
 server:
-  port: 8080
+  port: 8090
 
 spring:
   application:
@@ -31,24 +31,18 @@ spring:
           uri: lb://USER-SERVICE
           predicates:
             - Path=/api/auth/**
-          filters:
-            - RewritePath=/api/auth/(?<segment>.*), /api/auth/${segment}
 
         # Project Service - Project routes (PROTECTED)
         - id: project-service-projects
           uri: lb://PROJECT-SERVICE
           predicates:
             - Path=/api/projects/**
-          filters:
-            - RewritePath=/api/projects/(?<segment>.*), /api/projects/${segment}
 
         # Project Service - Task routes (PROTECTED)
         - id: project-service-tasks
           uri: lb://PROJECT-SERVICE
           predicates:
             - Path=/api/tasks/**
-          filters:
-            - RewritePath=/api/tasks/(?<segment>.*), /api/tasks/${segment}
 
       # Default filters applied to all routes
       default-filters:
@@ -57,7 +51,7 @@ spring:
       # Discovery locator (automatically create routes from Eureka services)
       discovery:
         locator:
-          enabled: false # Set to true for automatic route creation
+          enabled: false
           lower-case-service-id: true
 
 # Eureka Instance Configuration (Gateway specific)
