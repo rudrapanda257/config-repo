@@ -9,7 +9,8 @@ spring:
 
   # Database Configuration for User Service
   datasource:
-    url: jdbc:postgresql://localhost:5432/projectmanager_dev
+    # url: jdbc:postgresql://localhost:5432/projectmanager_dev
+    url: jdbc:postgresql://postgres:5432/taskmanager
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
